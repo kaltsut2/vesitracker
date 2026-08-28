@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asetukset · Vesitracker</title>
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="chrome sub" id="chrome">
+  <div class="chrome-in">
+    <a class="nav-back" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
+      Vesitracker
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div>
+    <h1 class="page-h1">Asetukset</h1>
+    <p class="page-sub">Tavoitteet, päivärytmi ja treenipäivän kirjaus.</p>
+  </div>
+
+  <section class="card" aria-label="Tavoitteet">
+    <h2>Tavoitteet</h2>
+    <div class="field">
+      <label for="goalBase">Lepopäivänä<em>millilitraa</em></label>
+      <input id="goalBase" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4">
+    </div>
+    <div class="field">
+      <label for="goalTrain">Treenipäivänä<em>millilitraa</em></label>
+      <input id="goalTrain" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4">
+    </div>
+    <div class="field">
+      <label for="wakeH">Valveillaoloaika<em>Tahtimittari laskee tästä</em></label>
+      <span class="pair">
+        <input id="wakeH" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="Herätysaika">
+        <span>–</span>
+        <input id="sleepH" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="Nukkumaanmenoaika">
+      </span>
+    </div>
+    <div class="actions">
+      <button class="btn-fill" id="saveSet">Tallenna</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Treenipäivä">
+    <h2>Treenipäivä</h2>
+
+    <button class="switch-row" id="trainRow" role="switch" aria-checked="false">
+      <span>
+        <span class="lbl">Tänään on treenipäivä</span>
+        <span class="sub" id="trainSub">Tavoite nousee treenipäivän lukemaan</span>
+      </span>
+      <span class="switch" id="switch">
+        <span class="tintfill" id="switchTint"></span>
+        <span class="knob" id="knob"></span>
+      </span>
+    </button>
+
+    <a class="go" href="treeni.html" id="goTrain" style="border-top:1px solid var(--hair)">
+      <span class="go-ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>
+        </svg>
+      </span>
+      <span class="go-tx">
+        <b>Avaa kirjaussivu</b>
+        <em>Merkitsee päivän treenipäiväksi ja palaa etusivulle.</em>
+      </span>
+      <span class="chev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>
+      </span>
+    </a>
+
+    <p class="note">
+      Päivä merkitään treenipäiväksi automaattisesti, kun kirjaat PWO:n. Yllä oleva
+      kytkin voittaa aina: jos käännät sen itse, PWO ei enää muuta päivää.
+    </p>
+
+    <details style="margin-top:.9rem">
+      <summary class="hint" style="cursor:pointer">Osoite ulkoista automaatiota varten</summary>
+      <p class="note" style="margin-top:.6rem">
+        Kun tämä osoite avataan, kuluva päivä merkitään treenipäiväksi ja selain palaa
+        etusivulle. Saman päivän aikana uudelleen avaaminen ei muuta mitään.
+      </p>
+      <div class="url-row">
+        <code id="trainUrl">…</code>
+        <button id="copyUrl">Kopioi</button>
+      </div>
+      <p class="note" id="soloNote" hidden style="color:var(--orange)">
+        Käytät appia kotivalikon appina. Tässä tilassa Shortcuts ei tavoita tätä osoitetta:
+        iOS pitää kotivalikon appin tiedot erillään Safarista, joten kirjaus menisi Safarin
+        muistiin eikä näkyisi täällä. PWO-kirjaus hoitaa merkinnän puolestasi.
+      </p>
+    </details>
+  </section>
+
+  <section class="card" aria-label="Varmuuskopio">
+    <h2>Varmuuskopio</h2>
+    <p class="note" style="margin-top:0">
+      Historia on vain tämän selaimen muistissa. Selaimen tyhjennys pyyhkii sen,
+      joten lataa tiedosto talteen silloin tällöin — esimerkiksi iCloud Driveen.
+      Tiedosto sisältää kaikki kirjaukset ja asetukset, ja palauttaa ne sellaisenaan.
+    </p>
+    <div class="actions">
+      <button class="btn-fill" id="exportBtn">Lataa tiedostoon</button>
+      <button class="btn-soft" id="importBtn">Palauta tiedostosta</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <p class="hint" id="backupInfo" style="margin-top:.8rem"></p>
+  </section>
+
+  <section class="card danger" aria-label="No-go-zone">
+    <h2>No-go-zone</h2>
+    <p class="note" style="margin-top:0">
+      Poistaa kaikki juomakirjaukset ja päivämerkinnät pysyvästi. Tavoitteet ja
+      päivärytmi jäävät ennalleen. Lataa varmuuskopio yltä ensin, jos haluat
+      historian talteen.
+    </p>
+    <div id="wipeConfirm" hidden>
+      <p class="note" style="margin-top:0">Kirjoita vahvistukseksi tarkalleen:</p>
+      <p class="phrase" id="wipePhraseText"></p>
+      <input class="wipe-input" id="wipePhrase" type="text" autocomplete="off"
+             autocorrect="off" spellcheck="false" placeholder="Kirjoita lause tähän"
+             aria-label="Vahvistuslause">
+      <button class="linkbtn" id="wipeCancel">Peruuta</button>
+    </div>
+    <div class="actions">
+      <button class="btn-danger" id="wipeBtn">Poista juomahistoria</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button id="toastAction">Kumoa</button>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = VT.$, clamp = VT.clamp, haptic = VT.haptic, pressable = VT.pressable,
+      Spring = VT.Spring, project = VT.project, velocityOf = VT.velocityOf;
+
+  /* ---------- goals ---------- */
+  function fill() {
+    $("goalBase").value  = VT.state.goalBase;
+    $("goalTrain").value = VT.state.goalTrain;
+    $("wakeH").value     = VT.state.wakeH;
+    $("sleepH").value    = VT.state.sleepH;
+  }
+  fill();
+
+  ["goalBase", "goalTrain", "wakeH", "sleepH"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      var clean = this.value.replace(/\D/g, "");
+      if (clean !== this.value) this.value = clean;
+    });
+  });
+
+  pressable($("saveSet"), function () {
+    var n = function (id, d) { return parseInt($(id).value.replace(/\D/g, ""), 10) || d; };
+    VT.state.goalBase  = clamp(n("goalBase", 2400), 500, 6000);
+    VT.state.goalTrain = clamp(n("goalTrain", 3000), 500, 8000);
+    VT.state.wakeH     = clamp(n("wakeH", 7), 0, 23);
+    VT.state.sleepH    = clamp(n("sleepH", 23), 1, 24);
+    if (VT.state.sleepH <= VT.state.wakeH) VT.state.sleepH = VT.state.wakeH + 1;
+    VT.save(); fill();
+    haptic([10, 40, 16]);
+    location.href = "./";                      // saved — back to where the numbers show up
+  });
+
+  /* ---------- today's training switch ----------
+     The logger page sets this automatically; this is the manual override for
+     when the automation fires on a rest day. */
+  var knob = $("knob"), tint = $("switchTint"), TRAVEL = 20, dragging = false;
+  var knobSp = new Spring(0, { damping: 1, response: 0.32, epsilon: 0.002, onUpdate: function (x) {
+    knob.style.transform = "translate3d(" + (x * TRAVEL) + "px,0,0)";
+    tint.style.opacity = x.toFixed(3);
+  }});
+
+  function paint(animate) {
+    var on = VT.isTraining();
+    $("trainRow").setAttribute("aria-checked", on ? "true" : "false");
+    $("trainSub").textContent = (on ? "Tavoite tänään " + VT.state.goalTrain : "Tavoite tänään " + VT.state.goalBase)
+      + " ml" + (VT.isLocked() ? " · asetettu käsin" : "");
+    if (animate) knobSp.to(on ? 1 : 0); else knobSp.jump(on ? 1 : 0);
+  }
+  function commit(on) {
+    if (VT.isTraining() === on) { knobSp.to(on ? 1 : 0); return; }
+    VT.setTraining(on, true);      // an explicit choice, so automation stops overriding
+    haptic(on ? 11 : 7);
+    paint(true);
+  }
+  paint(false);
+
+  var sw = $("switch"), startX = 0, base = 0, hist = [], moved = false;
+  sw.addEventListener("pointerdown", function (e) {
+    if (e.button) return;
+    e.stopPropagation();
+    dragging = true; moved = false;
+    startX = e.clientX; base = knobSp.x; hist = [[e.clientX, e.timeStamp]];
+    try { sw.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  sw.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    if (Math.abs(e.clientX - startX) > 6) moved = true;
+    hist.push([e.clientX, e.timeStamp]);
+    if (hist.length > 6) hist.shift();
+    knobSp.set(clamp(base + (e.clientX - startX) / TRAVEL, 0, 1));
+  });
+  function up() {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) { commit(knobSp.x < 0.5); return; }
+    var v = velocityOf(hist) / TRAVEL;
+    var on = knobSp.x + project(v) >= 0.5;
+    knobSp.to(on ? 1 : 0, v);
+    commit(on);
+  }
+  sw.addEventListener("pointerup", up);
+  sw.addEventListener("pointercancel", up);
+  pressable($("trainRow"), function (e) {
+    if (e.target.closest("#switch")) return;
+    commit(knobSp.tx < 0.5);
+  });
+
+  /* ---------- the URL the automation opens ---------- */
+  var standalone = navigator.standalone === true ||
+                   matchMedia("(display-mode: standalone)").matches;
+  $("soloNote").hidden = !standalone;
+
+  var url = new URL("treeni.html", location.href).href;
+  $("trainUrl").textContent = url;
+  pressable($("copyUrl"), function () {
+    var done = function () {
+      $("copyUrl").textContent = "Kopioitu";
+      haptic(8);
+      setTimeout(function () { $("copyUrl").textContent = "Kopioi"; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, select);
+    } else select();
+    function select() {
+      var r = document.createRange();
+      r.selectNodeContents($("trainUrl"));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $("copyUrl").textContent = "Valittu";
+      setTimeout(function () { $("copyUrl").textContent = "Kopioi"; }, 1600);
+    }
+  });
+
+  /* ============================================================
+     Backup — export to a file, restore from one
+     ============================================================ */
+  var FMT = "vesitracker-backup";
+
+  // Reading today's state creates an empty entry for today, so a plain key count
+  // would report a day that holds nothing. Count only days that carry data.
+  function dataKeys() {
+    var d = VT.state.days || {};
+    return Object.keys(d).filter(function (k) {
+      return d[k] && ((d[k].entries && d[k].entries.length) || d[k].training);
+    }).sort();
+  }
+  function plural(n) { return n + (n === 1 ? " päivä" : " päivää"); }
+  function dayCount() { return dataKeys().length; }
+  function describe() {
+    var keys = dataKeys();
+    if (!keys.length) return "Ei vielä kirjauksia tallennettavaksi.";
+    return "Tallessa " + plural(keys.length) + ", " + fi(keys[0]) + " alkaen.";
+  }
+  function fi(k) { var p = k.split("-"); return +p[2] + "." + +p[1] + "." + p[0]; }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+           "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function refreshInfo() { $("backupInfo").textContent = describe(); }
+  refreshInfo();
+
+  /* ---- toast, so an import can always be taken back ---- */
+  var toastEl = $("toast"), toastTimer = 0;
+  var toastSp = new VT.Spring(200, { damping: 0.85, response: 0.4, epsilon: 0.1,
+    onUpdate: function (y) { toastEl.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)"; },
+    onRest: function () { if (toastSp.tx > 0) toastEl.style.visibility = "hidden"; }
+  });
+  toastSp.jump(200);
+  function hideToast() { clearTimeout(toastTimer); toastSp.to(toastEl.offsetHeight + 40); }
+  function toast(msg, label, fn) {
+    clearTimeout(toastTimer);
+    $("toastMsg").textContent = msg;
+    var old = $("toastAction"), b = old.cloneNode(true);
+    old.parentNode.replaceChild(b, old);
+    b.id = "toastAction";
+    if (label && fn) { b.hidden = false; b.textContent = label; pressable(b, function () { hideToast(); fn(); }); }
+    else { b.hidden = true; }
+    toastEl.style.visibility = "visible";
+    toastSp.to(0);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+
+  /* ---- export ---- */
+  pressable($("exportBtn"), function () {
+    var payload = {
+      format: FMT, version: 1,
+      exportedAt: new Date().toISOString(),
+      data: VT.state
+    };
+    var text = JSON.stringify(payload, null, 2);
+    var name = "vesitracker-" + stamp() + ".json";
+    haptic(9);
+
+    // In a home-screen web app a plain download link often goes nowhere.
+    // The share sheet does, and it can save straight into Files or iCloud Drive.
+    try {
+      var file = new File([text], name, { type: "application/json" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Vesitracker-varmuuskopio" })
+          .catch(function () {});
+        return;
+      }
+    } catch (e) {}
+
+    var url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast(plural(dayCount()) + " ladattu tiedostoon");
+  });
+
+  /* ---- import ---- */
+  pressable($("importBtn"), function () { $("importFile").click(); });
+
+  $("importFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    this.value = "";                       // so picking the same file twice still fires
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onerror = function () { toast("Tiedostoa ei voitu lukea"); };
+    fr.onload = function () {
+      var incoming;
+      try {
+        var parsed = JSON.parse(fr.result);
+        // Accept both the wrapped export and a bare copy of the stored object.
+        incoming = parsed && parsed.data && parsed.data.days ? parsed.data
+                 : parsed && parsed.days ? parsed : null;
+      } catch (e) { incoming = null; }
+      if (!incoming || typeof incoming.days !== "object") {
+        toast("Tämä ei ole Vesitrackerin varmuuskopio");
+        haptic(30);
+        return;
+      }
+      merge(incoming);
+    };
+    fr.readAsText(f);
+  });
+
+  function merge(inc) {
+    var before = JSON.stringify(VT.state);   // one snapshot is the whole undo
+    var added = 0, updated = 0;
+
+    Object.keys(inc.days).forEach(function (k) {
+      var src = inc.days[k];
+      if (!src || !Array.isArray(src.entries)) return;
+      var cur = VT.state.days[k];
+      if (!cur) { VT.state.days[k] = src; added++; return; }
+      // Same date on both sides: keep the fuller record. Re-importing the same
+      // file therefore changes nothing rather than doubling the day up.
+      if (src.entries.length > cur.entries.length) { VT.state.days[k] = src; updated++; }
+    });
+
+    ["goalBase", "goalTrain", "wakeH", "sleepH"].forEach(function (k) {
+      if (typeof inc[k] === "number") VT.state[k] = inc[k];
+    });
+    if (!(VT.state.sleepH > VT.state.wakeH)) { VT.state.wakeH = 7; VT.state.sleepH = 23; }
+
+    VT.save();
+    fill(); paint(false); refreshInfo();
+    haptic([10, 40, 16]);
+
+    var msg = added || updated
+      ? "Tuotu " + added + " uutta " + (added === 1 ? "päivä" : "päivää") + (updated ? ", " + updated + " päivitetty" : "")
+      : "Kaikki tiedoston päivät olivat jo tallessa";
+    toast(msg, "Kumoa", function () {
+      var back = JSON.parse(before);
+      Object.keys(VT.state).forEach(function (k) { delete VT.state[k]; });
+      Object.keys(back).forEach(function (k) { VT.state[k] = back[k]; });
+      VT.save(); fill(); paint(false); refreshInfo(); haptic(7);
+    });
+  }
+
+  /* ============================================================
+     No-go-zone — the one button that destroys data
+     ============================================================ */
+  function daysWithData() { return dataKeys().length; }
+
+  var PHRASE = "Vitut vedestä, juon lonkeroa.";
+  // Forgiving about case, spacing and the final full stop — strict about the words.
+  function norm(s) { return s.toLowerCase().replace(/\s+/g, " ").trim().replace(/[.!]+$/, ""); }
+  var TARGET = norm(PHRASE);
+
+  var wipeBtn = $("wipeBtn"), wipeIn = $("wipePhrase"), armed = false, armTimer = 0;
+  $("wipePhraseText").textContent = PHRASE;
+
+  function disarm() {
+    clearTimeout(armTimer);
+    armed = false;
+    $("wipeConfirm").hidden = true;
+    wipeIn.value = "";
+    wipeBtn.disabled = false;
+    wipeBtn.textContent = "Poista juomahistoria";
+  }
+  function arm() {
+    var n = daysWithData();
+    if (!n) { toast("Historia on jo tyhjä"); return; }
+    armed = true;
+    $("wipeConfirm").hidden = false;
+    wipeBtn.disabled = true;                       // the same button, now the commit
+    wipeBtn.textContent = "Poista " + plural(n);
+    wipeIn.value = "";
+    wipeIn.focus();
+    haptic(14);
+    clearTimeout(armTimer);
+    armTimer = setTimeout(disarm, 60000);          // never stays armed indefinitely
+  }
+  wipeIn.addEventListener("input", function () {
+    wipeBtn.disabled = norm(wipeIn.value) !== TARGET;
+  });
+  pressable($("wipeCancel"), disarm);
+
+  pressable(wipeBtn, function () {
+    if (!armed) { arm(); return; }
+    if (wipeBtn.disabled || norm(wipeIn.value) !== TARGET) return;
+
+    var before = JSON.stringify(VT.state);
+    var n = daysWithData();
+    VT.state.days = {};
+    VT.save();
+    disarm(); fill(); paint(false); refreshInfo();
+    haptic([20, 60, 20]);
+    // Still recoverable for as long as the toast is up — after that it is gone.
+    toast(plural(n) + " poistettu", "Kumoa", function () {
+      var back = JSON.parse(before);
+      Object.keys(VT.state).forEach(function (k) { delete VT.state[k]; });
+      Object.keys(back).forEach(function (k) { VT.state[k] = back[k]; });
+      VT.save(); fill(); paint(false); refreshInfo(); haptic(9);
+    });
+  });
+
+  /* ---------- scroll edge effect ---------- */
+  var chrome = $("chrome");
+  function onScroll() { chrome.style.setProperty("--op", clamp(scrollY / 26, 0, 1).toFixed(3)); }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vesitracker</title>
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vesi">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="chrome" id="chrome">
+  <div class="chrome-in">
+    <div>
+      <h1>Vesitracker</h1>
+      <p class="date" id="datesub"></p>
+    </div>
+    <a class="icon-btn" href="asetukset.html" aria-label="Asetukset">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.1"/>
+        <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H2a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H8a1.6 1.6 0 0 0 1-1.5V2a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V8a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ---------- Hero: where the day stands ---------- -->
+  <section class="card" aria-label="Päivän tilanne">
+    <div class="gauge">
+      <svg class="bottle" viewBox="0 0 140 260" aria-hidden="true">
+        <defs>
+          <clipPath id="bclip"><path d="M56 16 L56 44 Q56 50 50 54 Q22 68 22 98 L22 226 Q22 246 42 246 L98 246 Q118 246 118 226 L118 98 Q118 68 90 54 Q84 50 84 44 L84 16 Z"/></clipPath>
+        </defs>
+        <path d="M56 16 L56 44 Q56 50 50 54 Q22 68 22 98 L22 226 Q22 246 42 246 L98 246 Q118 246 118 226 L118 98 Q118 68 90 54 Q84 50 84 44 L84 16 Z" fill="var(--sunk)"/>
+        <g clip-path="url(#bclip)">
+          <path id="liquid" d="" fill="var(--blue)" opacity=".92"/>
+        </g>
+        <path d="M56 16 L56 44 Q56 50 50 54 Q22 68 22 98 L22 226 Q22 246 42 246 L98 246 Q118 246 118 226 L118 98 Q118 68 90 54 Q84 50 84 44 L84 16 Z" fill="none" stroke="var(--hair)" stroke-width="2.5"/>
+        <rect x="52" y="2" width="36" height="15" rx="5" fill="var(--hair)"/>
+      </svg>
+
+      <div class="gauge-num" id="gaugeInk">
+        <div class="inner">
+          <div class="g-pct"><span data-f="pct">0</span> %</div>
+          <div class="g-total"><span data-f="total">0</span><span class="unit">ml</span></div>
+          <div class="g-rest" data-f="left">–</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="badge" id="trainBadge" hidden>Treenipäivä</div>
+      <div class="pace" id="pace"><span class="glyph" id="paceGlyph">●</span><span id="paceTxt"></span></div>
+    </div>
+
+    <div class="statbar">
+      <div class="stat"><div class="v" id="streak">0 pv</div><span class="cap">Putki</span></div>
+      <div class="stat"><div class="v" id="caff">0 mg</div><span class="cap">Kofeiini</span></div>
+      <div class="stat"><div class="v" id="wateronly">0 ml</div><span class="cap">Pelkkä vesi</span></div>
+    </div>
+  </section>
+
+  <!-- ---------- The reason you opened the app ---------- -->
+  <section class="card" aria-label="Lisää juoma">
+    <h2>Lisää juoma</h2>
+    <div class="seg" id="seg" role="tablist" aria-label="Juoman tyyppi">
+      <span class="seg-ind" id="segInd" aria-hidden="true"></span>
+    </div>
+    <div class="amts" id="amts"></div>
+    <div class="custom">
+      <input id="customMl" type="text" inputmode="numeric" pattern="[0-9]*"
+             placeholder="Oma määrä (ml)" aria-label="Oma määrä millilitroina" maxlength="4">
+      <button class="btn-fill" id="addCustom" disabled>Lisää</button>
+    </div>
+    <p class="hint" id="customHint"></p>
+  </section>
+
+  <!-- ---------- Today's log ---------- -->
+  <section class="card" aria-label="Tämän päivän kirjaukset">
+    <h2>Tänään</h2>
+    <div class="log" id="log"></div>
+    <p class="hint" id="logHint" hidden>Pyyhkäise riviä vasemmalle poistaaksesi.</p>
+  </section>
+
+  <!-- ---------- Week ---------- -->
+  <section class="card" aria-label="Viimeiset seitsemän päivää">
+    <h2>Viimeiset 7 päivää</h2>
+    <div class="week" id="week"></div>
+    <div class="wlabels" id="wlabels"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button id="toastAction">Kumoa</button>
+</div>
+
+<script src="app.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
